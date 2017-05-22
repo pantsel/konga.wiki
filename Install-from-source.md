@@ -17,22 +17,15 @@ $ node app.js // or $node app.js --prod for production
 
 Konga will be available at http://localhost:1337
 
-# Install globaly with npm
-<pre>
-$ npm install -g konga
-$ konga play
-</pre>
+## Configuration
+You can configure your  application to use your environment specified
+settings.
 
-Konga will be available at http://localhost:1337
-
-# Install with Docker
+There is an example configuration file on following path.
 
 <pre>
-$ docker pull pantsel/konga
-$ docker run -p 1337:1337 
-             --link kong:kong
-             --name konga
-             -e "NODE_ENV=production" \ // or "development" | defaults to 'development'
-             pantsel/konga
+/config/local_example.js
 </pre>
-Konga will be available at http://your-docker-server-host:1337
+
+Just copy this to <code>/config/local.js</code> and make necessary changes to it. Note that this
+<code>local.js</code> file is in .gitignore so it won't go to VCS at any point.
